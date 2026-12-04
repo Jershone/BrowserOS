@@ -15,6 +15,7 @@ RUN rm -f /etc/apt/sources.list.d/yarn.list /etc/apt/sources.list.d/yarn.sources
     dbus-x11 x11-xserver-utils x11-utils xauth curl libglib2.0-bin imagemagick xfce4-whiskermenu-plugin \
     fonts-noto-core fonts-noto-color-emoji fonts-liberation fonts-dejavu-core \
     librsvg2-common desktop-file-utils \
+    flatpak libgl1-mesa-dri libegl1 libgles2 mesa-vulkan-drivers \
  && apt-get clean \
  && rm -rf /var/lib/apt/lists/*
 
