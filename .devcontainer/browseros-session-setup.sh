@@ -15,6 +15,16 @@ mkdir -p "$APP_DIR" "$DOCK_DIR" "$HOME_DIR/Desktop" "$HOME_DIR/Documents" \
   "$HOME_DIR/Public" "$HOME_DIR/Templates" "$HOME_DIR/Videos" \
   "$HOME_DIR/.config/xfce4/terminal"
 
+# Install the real Sober Linux runtime for Roblox in the Codespaces user account.
+# Sober requires x86-64 plus working OpenGL ES 3.0 graphics; Vulkan is recommended.
+if command -v flatpak >/dev/null 2>&1; then
+  flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo || true
+  if ! flatpak info --user org.vinegarhq.Sober >/dev/null 2>&1; then
+    flatpak install --user --noninteractive -y flathub org.vinegarhq.Sober || \
+      echo "Sober installation did not complete; check Codespaces graphics and Flatpak logs."
+  fi
+fi
+
 write_app() {
   local id="$1" name="$2" exec_line="$3" icon="$4" comment="$5"
   cat > "$APP_DIR/$id.desktop" <<EOF
@@ -46,9 +56,10 @@ write_app "browseros-settings" "Settings" "xfce4-settings-manager" "preferences-
 write_app "browseros-editor" "Text Editor" "mousepad" "accessories-text-editor" "Linux text editor"
 write_app "browseros-flight-game" "Extreme Tux Racer" "/usr/games/etr" "etr" "Playable 3D Linux snow racing game"
 write_app "browseros-app-store" "App Store" "browseros-app-store" "synaptic" "Install and remove real Debian Linux applications"
-write_app "browseros-software" "Synaptic Package Manager" "xfce4-terminal --title=Synaptic\ Package\ Manager --command='sudo synaptic'" "synaptic" "Advanced Debian package manager"
+write_app "browseros-software" "Synaptic Package Manager" "xfce4-terminal --title=Synaptic\\ Package\\ Manager --command='sudo synaptic'" "synaptic" "Advanced Debian package manager"
+write_app "browseros-roblox" "Roblox" "flatpak run org.vinegarhq.Sober" "org.vinegarhq.Sober" "Roblox through the Sober Linux runtime"
 
-for id in browseros-chromium browseros-writer browseros-impress browseros-terminal browseros-files browseros-task-manager browseros-settings browseros-app-store browseros-software browseros-flight-game; do
+for id in browseros-chromium browseros-writer browseros-impress browseros-terminal browseros-files browseros-task-manager browseros-settings browseros-app-store browseros-software browseros-flight-game browseros-roblox; do
   ln -sf "$APP_DIR/$id.desktop" "$HOME_DIR/Desktop/$id.desktop"
 done
 
