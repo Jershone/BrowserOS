@@ -58,8 +58,10 @@ write_app "browseros-flight-game" "Extreme Tux Racer" "/usr/games/etr" "etr" "Pl
 write_app "browseros-app-store" "App Store" "browseros-app-store" "synaptic" "Install and remove real Debian Linux applications"
 write_app "browseros-software" "Synaptic Package Manager" "xfce4-terminal --title=Synaptic\\ Package\\ Manager --command='sudo synaptic'" "synaptic" "Advanced Debian package manager"
 write_app "browseros-roblox" "Roblox" "flatpak run org.vinegarhq.Sober" "org.vinegarhq.Sober" "Roblox through the Sober Linux runtime"
+write_app "browseros-pearos-install" "Install pearOS NiceC0re" "pearos install" "system-software-install" "Boot the official pearOS installer into a persistent virtual disk"
+write_app "browseros-pearos" "pearOS NiceC0re" "pearos run" "computer" "Boot the installed pearOS NiceC0re virtual machine"
 
-for id in browseros-chromium browseros-writer browseros-impress browseros-terminal browseros-files browseros-task-manager browseros-settings browseros-app-store browseros-software browseros-flight-game browseros-roblox; do
+for id in browseros-chromium browseros-writer browseros-impress browseros-terminal browseros-files browseros-task-manager browseros-settings browseros-app-store browseros-software browseros-flight-game browseros-roblox browseros-pearos-install browseros-pearos; do
   ln -sf "$APP_DIR/$id.desktop" "$HOME_DIR/Desktop/$id.desktop"
 done
 
