@@ -48,6 +48,54 @@ LibreOffice is not Microsoft's proprietary Word or PowerPoint, but it is a nativ
 
 The desktop starts with Thunar and Terminal open, a dark Arc window theme, Papirus icons, a custom teal/blue geometric wallpaper, a centered Plank dock and a bottom XFCE panel.
 
+
+## Full pearOS NiceC0re virtual machine
+
+BrowserOS can also boot the **official pearOS NiceC0re ISO** as a real x86_64 virtual machine using QEMU. This is separate from the BrowserOS Linux container: the pearOS guest boots its own kernel and runs the distribution's original desktop, installer, applications and package manager.
+
+The VM's browser display is served on forwarded port **6081** through noVNC. Keep this port **Private**.
+
+### One-time setup
+
+1. Open the [official pearOS download page](https://pearos.xyz/download/) and download **pearOS NiceC0re 2026.11 for x86_64**. You can use Chromium inside BrowserOS so the ISO downloads into the Codespaces user's Downloads folder.
+2. In the BrowserOS terminal, place the ISO in the ignored VM data folder and verify it:
+
+   ```bash
+   mkdir -p .browseros/pearos
+   mv ~/Downloads/pearOS-NiceC0re-2026.11-x86_64.iso .browseros/pearos/
+   pearos verify
+   ```
+
+   The expected SHA-256 is `9f3cab6015c99cf013d4a0d62a04312809c6a2d21999a00463ebbb6ea125452c`, published by the [official pearOS ISO repository](https://github.com/pearOS-archlinux/iso/blob/main/sha.txt).
+
+3. Start the official live ISO and installer:
+
+   ```bash
+   pearos install
+   ```
+
+4. Open the automatically forwarded **pearOS NiceC0re VM** port. In the pearOS installer, install to the VM's virtual disk, shown as `/dev/vda`. The virtual disk is a file at `.browseros/pearos/pearos-nicecore.qcow2`; it is not your Codespaces host disk.
+5. Shut down pearOS from its own desktop when installation is complete. Then boot the installed system:
+
+   ```bash
+   pearos run
+   ```
+
+Useful commands:
+
+- `pearos status` — check the VM and noVNC proxy.
+- `pearos stop` — stop the VM and its browser proxy.
+- `pearos verify` — verify the ISO checksum.
+
+The ISO and virtual disk stay under `.browseros/pearos/` and are excluded from Git, so multi-gigabyte VM files are not committed to the repository.
+
+### Performance notes
+
+- QEMU uses KVM if the Codespace exposes `/dev/kvm`; otherwise it falls back to software emulation (TCG), which can be considerably slower.
+- The VM uses a virtual display and does not receive GPU passthrough or hardware 3D acceleration. This is suitable for trying the actual pearOS desktop and applications, not demanding 3D workloads.
+- Defaults are 6 GiB guest RAM and 4 virtual CPUs. A Codespaces machine with 4 or more cores and 16 GiB RAM is recommended when available. You can override these defaults with `PEAROS_RAM` (MiB) and `PEAROS_CPUS`.
+- BrowserOS continues to work independently when the pearOS VM is stopped.
+
 ## Runtime and persistence
 
 - The Linux desktop runs only while the Codespace is running. Codespaces can stop after an idle timeout.
