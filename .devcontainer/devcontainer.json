@@ -13,6 +13,12 @@
       "visibility": "private"
     }
   },
+  "6081": {
+      "label": "pearOS NiceC0re VM",
+      "onAutoForward": "openBrowser",
+      "visibility": "private"
+    }
+  },
   "postStartCommand": "bash .devcontainer/start-desktop.sh",
   "postCreateCommand": "npm install --no-audit --no-fund",
   "remoteUser": "vscode"
