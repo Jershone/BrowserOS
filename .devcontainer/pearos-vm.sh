@@ -161,10 +161,10 @@ start_vm() {
 
 case "$COMMAND" in
   install)
-    start_vm "d,c"
+    start_vm "dc"
     ;;
   run|start)
-    start_vm "c,d"
+    start_vm "cd"
     ;;
   verify)
     require_iso
